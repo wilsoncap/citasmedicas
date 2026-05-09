@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Src\Doctores;
+namespace App\Src\Pacientes\Modelos;
 
-use App\Src\CitasMedicas\CitaMedica;
+use App\Src\CitasMedicas\Modelos\CitaMedica;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Doctor extends Model
+class Paciente extends Model
 {
     use HasFactory;
 
-    protected $table = 'doctores';
+    protected $table = 'pacientes';
 
     protected $fillable = [
         'nombre',
@@ -23,6 +23,6 @@ class Doctor extends Model
      */
     public function citasMedicas(): HasMany
     {
-        return $this->hasMany(CitaMedica::class, 'doctor_id');
+        return $this->hasMany(CitaMedica::class, 'paciente_id');
     }
 }

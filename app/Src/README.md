@@ -19,7 +19,7 @@ app/Src/[Modulo]/
 ├── Services/       # Lógica de negocio
 ├── Repositories/   # Acceso a datos (Eloquent)
 ├── Dtos/           # Objetos de transferencia de datos
-└── [Modelo].php    # Modelo Eloquent
+└── Modelos/        # Modelos Eloquent (Doctor, Paciente, CitaMedica)
 ```
 
 ## 🌐 API Endpoints

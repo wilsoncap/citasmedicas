@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Src\CitasMedicas;
+namespace App\Src\CitasMedicas\Modelos;
 
-use App\Src\Doctores\Doctor;
-use App\Src\Pacientes\Paciente;
+use App\Src\Doctores\Modelos\Doctor;
+use App\Src\Pacientes\Modelos\Paciente;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

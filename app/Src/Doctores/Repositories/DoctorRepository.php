@@ -2,7 +2,7 @@
 
 namespace App\Src\Doctores\Repositories;
 
-use App\Src\Doctores\Doctor;
+use App\Src\Doctores\Modelos\Doctor;
 use Illuminate\Database\Eloquent\Collection;
 
 class DoctorRepository

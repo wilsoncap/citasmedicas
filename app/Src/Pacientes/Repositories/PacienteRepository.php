@@ -2,7 +2,7 @@
 
 namespace App\Src\Pacientes\Repositories;
 
-use App\Src\Pacientes\Paciente;
+use App\Src\Pacientes\Modelos\Paciente;
 use Illuminate\Database\Eloquent\Collection;
 
 class PacienteRepository

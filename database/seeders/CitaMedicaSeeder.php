@@ -12,13 +12,13 @@ class CitaMedicaSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Src\CitasMedicas\CitaMedica::create([
+        \App\Src\CitasMedicas\Modelos\CitaMedica::create([
             'fecha' => now(),
             'doctor_id' => 1,
             'paciente_id' => 1,
         ]);
 
-        \App\Src\CitasMedicas\CitaMedica::create([
+        \App\Src\CitasMedicas\Modelos\CitaMedica::create([
             'fecha' => now()->addDays(1),
             'doctor_id' => 2,
             'paciente_id' => 2,

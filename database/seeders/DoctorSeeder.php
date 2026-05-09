@@ -12,12 +12,12 @@ class DoctorSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Src\Doctores\Doctor::create([
+        \App\Src\Doctores\Modelos\Doctor::create([
             'nombre' => 'Dr. Gregory House',
             'telefono' => 123456789,
         ]);
 
-        \App\Src\Doctores\Doctor::create([
+        \App\Src\Doctores\Modelos\Doctor::create([
             'nombre' => 'Dra. Meredith Grey',
             'telefono' => 987654321,
         ]);

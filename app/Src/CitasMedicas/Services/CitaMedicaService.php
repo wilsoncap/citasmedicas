@@ -5,7 +5,7 @@ namespace App\Src\CitasMedicas\Services;
 use App\Src\CitasMedicas\Dtos\CitaMedicaDto;
 use App\Src\CitasMedicas\Repositories\CitaMedicaRepository;
 use Illuminate\Database\Eloquent\Collection;
-use App\Src\CitasMedicas\CitaMedica;
+use App\Src\CitasMedicas\Modelos\CitaMedica;
 
 class CitaMedicaService
 {

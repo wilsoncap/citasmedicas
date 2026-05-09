@@ -12,12 +12,12 @@ class PacienteSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Src\Pacientes\Paciente::create([
+        \App\Src\Pacientes\Modelos\Paciente::create([
             'nombre' => 'Juan Pérez',
             'telefono' => 555111222,
         ]);
 
-        \App\Src\Pacientes\Paciente::create([
+        \App\Src\Pacientes\Modelos\Paciente::create([
             'nombre' => 'María García',
             'telefono' => 555333444,
         ]);

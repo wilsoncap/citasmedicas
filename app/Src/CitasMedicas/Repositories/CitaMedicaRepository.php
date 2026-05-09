@@ -2,7 +2,7 @@
 
 namespace App\Src\CitasMedicas\Repositories;
 
-use App\Src\CitasMedicas\CitaMedica;
+use App\Src\CitasMedicas\Modelos\CitaMedica;
 use Illuminate\Database\Eloquent\Collection;
 
 class CitaMedicaRepository

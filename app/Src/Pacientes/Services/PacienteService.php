@@ -5,7 +5,7 @@ namespace App\Src\Pacientes\Services;
 use App\Src\Pacientes\Dtos\PacienteDto;
 use App\Src\Pacientes\Repositories\PacienteRepository;
 use Illuminate\Database\Eloquent\Collection;
-use App\Src\Pacientes\Paciente;
+use App\Src\Pacientes\Modelos\Paciente;
 
 class PacienteService
 {

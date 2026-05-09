@@ -5,7 +5,7 @@ namespace App\Src\Doctores\Services;
 use App\Src\Doctores\Dtos\DoctorDto;
 use App\Src\Doctores\Repositories\DoctorRepository;
 use Illuminate\Database\Eloquent\Collection;
-use App\Src\Doctores\Doctor;
+use App\Src\Doctores\Modelos\Doctor;
 
 class DoctorService
 {
