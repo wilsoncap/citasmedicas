@@ -1,56 +1,79 @@
-# Documentación del Módulo de Citas Médicas
+# Documentación del Proyecto: Sistema de Citas Médicas
 
-Este documento describe la estructura y configuración de los componentes creados para la gestión de citas médicas, organizados de forma modular en el directorio `app/Src`.
+Este proyecto utiliza una **Arquitectura por Capas** organizada de forma modular dentro del directorio `app/Src`. Esta estructura separa las responsabilidades de la aplicación para facilitar su mantenimiento y escalabilidad.
 
-## Estructura de Archivos (Modular)
+## 🏗️ Arquitectura por Capas
 
-Los modelos se han organizado por módulos dentro de `app/Src` para mantener una separación clara de responsabilidades:
+Cada módulo (`Doctores`, `Pacientes`, `CitasMedicas`) sigue el siguiente flujo de datos:
+
+1.  **Controller:** Recibe las peticiones HTTP, utiliza **DTOs** para estructurar los datos y delega la lógica al Servicio.
+2.  **Service:** Contiene la **Lógica de Negocio**. Es el puente entre el controlador y los datos.
+3.  **Repository:** Se encarga exclusivamente de la **Persistencia** (Consultas Eloquent).
+4.  **DTO (Data Transfer Object):** Objetos que aseguran que los datos viajen de forma estructurada y tipada entre capas.
+
+### Estructura de Directorios por Módulo
 
 ```text
-app/Src/
-├── CitasMedicas/
-│   └── CitaMedica.php
-├── Doctores/
-│   └── Doctor.php
-└── Pacientes/
-    └── Paciente.php
+app/Src/[Modulo]/
+├── Controllers/    # Controladores de la API
+├── Services/       # Lógica de negocio
+├── Repositories/   # Acceso a datos (Eloquent)
+├── Dtos/           # Objetos de transferencia de datos
+└── [Modelo].php    # Modelo Eloquent
 ```
 
-## Base de Datos
+## 🌐 API Endpoints
 
-### Migraciones
-Se crearon las siguientes tablas con sus respectivos campos:
+| Módulo | Endpoint | Métodos |
+| :--- | :--- | :--- |
+| **Doctores** | `/api/doctores` | GET, POST, PUT, DELETE |
+| **Pacientes** | `/api/pacientes` | GET, POST, PUT, DELETE |
+| **Citas** | `/api/citas` | GET, POST, PUT, DELETE |
 
-1.  **doctores**
-    *   `id`: Autoincremental (Primary Key).
-    *   `nombre`: VARCHAR(255) nullable.
-    *   `telefono`: INTEGER nullable.
-2.  **pacientes**
-    *   `id`: Autoincremental (Primary Key).
-    *   `nombre`: VARCHAR(255) nullable.
-    *   `telefono`: INTEGER nullable.
-3.  **citas_medicas**
-    *   `id`: Autoincremental (Primary Key).
-    *   `fecha`: DATETIME nullable.
-    *   `doctor_id`: Foreign Key referenciando a `doctores(id)`.
-    *   `paciente_id`: Foreign Key referenciando a `pacientes(id)`.
+## 🚀 Guía de Consumo (Postman)
 
-### Relaciones (Eloquent)
-*   **Doctor** tiene muchas **CitasMedicas**.
-*   **Paciente** tiene muchas **CitasMedicas**.
-*   **CitaMedica** pertenece a un **Doctor** y a un **Paciente**.
+Asegúrate de enviar el header `Content-Type: application/json` en tus peticiones POST y PUT.
 
-## Datos de Prueba (Seeders)
+### 1. Doctores
+**POST / PUT** `/api/doctores`
+```json
+{
+    "nombre": "Dr. Strange",
+    "telefono": 555888999
+}
+```
 
-Se han configurado seeders para poblar las tablas con datos iniciales:
-*   `DoctorSeeder`: Inserta doctores de ejemplo.
-*   `PacienteSeeder`: Inserta pacientes de ejemplo.
-*   `CitaMedicaSeeder`: Crea citas vinculando los doctores y pacientes anteriores.
+### 2. Pacientes
+**POST / PUT** `/api/pacientes`
+```json
+{
+    "nombre": "Steve Rogers",
+    "telefono": 555777666
+}
+```
 
-Para ejecutar las migraciones y los seeders, utiliza:
+### 3. Citas Médicas
+**POST / PUT** `/api/citas`
+```json
+{
+    "fecha": "2026-05-20 10:00:00",
+    "doctor_id": 1,
+    "paciente_id": 1
+}
+```
+
+## 🗄️ Base de Datos
+
+### Relaciones
+*   Un **Doctor** tiene muchas **Citas Médicas**.
+*   Un **Paciente** tiene muchas **Citas Médicas**.
+*   Una **Cita Médica** pertenece a un **Doctor** y a un **Paciente**.
+
+### Datos de Prueba (Seeders)
+Para inicializar la base de datos con datos de ejemplo:
 ```bash
 php artisan migrate --seed
 ```
 
 ---
-*Documentación generada automáticamente el 9 de mayo de 2026.*
+*Documentación actualizada el 9 de mayo de 2026 para reflejar la arquitectura por capas y guía de consumo.*
